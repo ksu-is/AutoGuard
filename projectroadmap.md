@@ -23,6 +23,6 @@ My next goal is to begin developing AutoGuard's basic Python structure and imple
 - [DONE] Build and test the interactive main menu
 - [DONE] Implement VIN input and validation
 - [DONE] Connect to the NHTSA API
-- [ ] Extract and display vehicle information
-- [ ] Implement API error handling
-- [ ] Add vehicle search history 
+- [DONE] Extract and display vehicle information
+- [DONE] Implement API error handling
+- [DONE] Add vehicle search history     
