@@ -20,8 +20,8 @@ My next goal is to begin developing AutoGuard's basic Python structure and imple
 
 ## Sprint 2: Development Progress
 
-- [x] Build and test the interactive main menu
-- [ ] Implement VIN input and validation
+- [DONE] Build and test the interactive main menu
+- [DONE] Implement VIN input and validation
 - [ ] Connect to the NHTSA API
 - [ ] Extract and display vehicle information
 - [ ] Implement API error handling

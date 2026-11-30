@@ -12,7 +12,15 @@ while True:
         choice = input("Select an option (1-5): ")
         
         if choice == "1":
-            print("VIN decoding is coming soon!")
+            vin = input("Enter your 17-character VIN: ").strip().upper()
+            if len(vin) != 17:
+                 print("Error: VIN must be 17 characters long.")
+            elif not vin.isascii() or not vin.isalnum():
+                 print("Error: VIN must contain only letters and numbers.")
+            elif any(letter in vin.upper() for letter in "IOQ"):
+                print("Error: VIN cannot contain I, O, or Q.")
+            else:
+                 print(("VIN format is valid!"))            
         elif choice == "2":
             print("Ownership cost calculator is coming soon!")
         elif choice == "3":
