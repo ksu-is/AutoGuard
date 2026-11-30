@@ -26,8 +26,18 @@ while True:
                  url = f"https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/{vin}?format=json"
                  response = requests.get(url)
                  data = response.json()
-                 print(response.status_code)    
-                 print(data)        
+                 result = data["Results"][0]
+
+                 print("\n--- AutoGuard Vehicle Report ---")
+                 print("Year:", result.get("ModelYear") or "Unknown")
+                 print("Make:", result.get("Make") or "Unknown")
+                 print("Model:", result.get("Model") or "Unknown")
+                 print("Trim:", result.get("Trim") or "Unknown")
+                 print("Body Type:", result.get("BodyClass") or "Unknown")
+                 print("Cylinders:", result.get("EngineCylinders") or "Unknown")
+                 print("Horsepower:", result.get("EngineHP") or "Unknown")
+                 print("Fuel Type:", result.get("FuelTypePrimary") or "Unknown")
+                 print("Transmission:", result.get("TransmissionStyle") or "Unknown")       
         elif choice == "2":
             print("Ownership cost calculator is coming soon!")
         elif choice == "3":
