@@ -24,9 +24,15 @@ while True:
             else:
                  print(("VIN format is valid!"))
                  url = f"https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/{vin}?format=json"
-                 response = requests.get(url)
-                 data = response.json()
-                 result = data["Results"][0]
+                 try:
+                     response = requests.get(url, timeout=10)
+                     response.raise_for_status()
+                     data = response.json()
+                     result = data["Results"][0]
+
+                 except (requests.exceptions.RequestException, ValueError, KeyError, IndexError):
+                     print("Error: Unable to retrieve vehicle information.")
+                     continue
 
                  print("\n--- AutoGuard Vehicle Report ---")
                  print("Year:", result.get("ModelYear") or "Unknown")
