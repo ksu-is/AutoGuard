@@ -1,4 +1,5 @@
 import requests
+vin_history = {} 
 
 print("Welcome to AutoGuard!")
 print("Vehicle Intellegence and Risk Analysis System")
@@ -9,7 +10,8 @@ while True:
         print("2. Calculate Ownership Costs")
         print("3. Track Maintenance Expenses")
         print("4. Assess Financial Risk")
-        print("5. Exit")
+        print("5. View Vehicle Search History")
+        print("6. Exit")
 
         choice = input("Select an option (1-5): ")
         
@@ -43,7 +45,9 @@ while True:
                  print("Cylinders:", result.get("EngineCylinders") or "Unknown")
                  print("Horsepower:", result.get("EngineHP") or "Unknown")
                  print("Fuel Type:", result.get("FuelTypePrimary") or "Unknown")
-                 print("Transmission:", result.get("TransmissionStyle") or "Unknown")       
+                 print("Transmission:", result.get("TransmissionStyle") or "Unknown")
+                 vin_history[vin] = result
+                 print("Vehicle saved to search history!")       
         elif choice == "2":
             print("Ownership cost calculator is coming soon!")
         elif choice == "3":
@@ -51,7 +55,16 @@ while True:
         elif choice == "4":
             print("Financial risk assessment is coming soon!")
         elif choice == "5":
+            if not vin_history:
+                 print("No vehicles in search history.")
+            else:
+                 print("\n--- Vehicle Search History ---")
+                 for saved_vin, vehicle in vin_history.items():
+                    print(saved_vin, "-", vehicle.get("ModelYear"),
+                          vehicle.get("Make"), vehicle.get("Model"))
+
+        elif choice == "6":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please select 1-5.")
+            print("Invalid option. Please select 1-6.")
