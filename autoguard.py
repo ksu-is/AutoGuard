@@ -1,3 +1,5 @@
+import requests
+
 print("Welcome to AutoGuard!")
 print("Vehicle Intellegence and Risk Analysis System")
 
@@ -20,7 +22,12 @@ while True:
             elif any(letter in vin.upper() for letter in "IOQ"):
                 print("Error: VIN cannot contain I, O, or Q.")
             else:
-                 print(("VIN format is valid!"))            
+                 print(("VIN format is valid!"))
+                 url = f"https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/{vin}?format=json"
+                 response = requests.get(url)
+                 data = response.json()
+                 print(response.status_code)    
+                 print(data)        
         elif choice == "2":
             print("Ownership cost calculator is coming soon!")
         elif choice == "3":
