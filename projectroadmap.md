@@ -25,4 +25,25 @@ My next goal is to begin developing AutoGuard's basic Python structure and imple
 - [DONE] Connect to the NHTSA API
 - [DONE] Extract and display vehicle information
 - [DONE] Implement API error handling
-- [DONE] Add vehicle search history     
+- [DONE] Add vehicle search history 
+
+## Sprint 3: Development Progress
+
+- [DONE] Implement vehicle ownership cost calculator
+- [DONE] Calculate monthly loan payments using the math module
+- [DONE] Calculate monthly and annual ownership expenses
+- [DONE] Implement financial input validation and error handling
+- [DONE] Develop personalized financial risk assessment
+- [DONE] Implement low, moderate, and high risk classifications
+- [DONE] Test ownership cost and financial risk calculations
+- [ ] Create project introduction PowerPoint slide
+- [ ] Upload PowerPoint to GitHub repository
+- [ ] Submit PowerPoint in D2L
+- [ ] Complete Sprint 3
+
+## Future Development
+- [ ] Implement maintenance expense tracking
+- [ ] Integrate maintenance data into financial risk assessment
+- [ ] Connect ownership costs to financial risk assessment
+- [ ] Refine financial risk classification
+- [ ] Implement permanent data storage
