@@ -1,4 +1,5 @@
 import requests
+import math
 vin_history = {} 
 
 print("Welcome to AutoGuard!")
@@ -49,7 +50,50 @@ while True:
                  vin_history[vin] = result
                  print("Vehicle saved to search history!")       
         elif choice == "2":
-            print("Ownership cost calculator is coming soon!")
+                print("\n--- Ownership Cost Calculator ---")
+
+                try:
+                    purchase_price = float(input("Enter vehicle purchase price: $"))
+                    down_payment = float(input("Enter down payment: $"))
+                    interest_rate = float(input("Enter annual interest rate (%): "))
+                    loan_months = int(input("Enter loan length in months: "))
+                    insurance = float(input("Enter monthly insurance cost: $"))
+                    gas = float(input("Enter monthly gas cost: $"))
+                    maintenance = float(input("Enter estimated annual maintenance: $"))
+                except ValueError:
+                 print("Error: please enter valid numbers.")
+                 continue
+                if not all(math.isfinite(value) and value >= 0 for value in
+                           [purchase_price, down_payment, interest_rate, insurance, gas, maintenance]):
+                    print("Error: Enter valid, non-negative amounts.")
+                    continue
+
+                if down_payment > purchase_price:
+                    print("Error: Down payment cannot exceed purchase price.")
+                    continue
+
+                if loan_months <= 0:
+                    print("Error: Loan length must be greater than zero.")
+                    continue
+                loan_amount = purchase_price - down_payment
+                monthly_rate = interest_rate / 100 / 12
+                monthly_maintenance = maintenance / 12
+                if interest_rate == 0:
+                   monthly_payment = loan_amount / loan_months
+                else:
+                   power = math.pow(1 + monthly_rate, loan_months)
+                   monthly_payment = (loan_amount * monthly_rate * power) / (power - 1)
+                total_monthly_cost = monthly_payment + insurance + gas + monthly_maintenance
+                total_annual_cost = total_monthly_cost * 12
+                print("\n--- AutoGuard Ownership Cost Report ---")
+                print(f"Monthly Loan Payment: ${monthly_payment:,.2f}")
+                print(f"Monthly Insurance: ${insurance:,.2f}")
+                print(f"Monthly Gas: ${gas:,.2f}")
+                print(f"Monthly Maintenance: ${monthly_maintenance:,.2f}")
+                print("---------------------------------------")
+                print(f"Total Monthly Cost: ${total_monthly_cost:,.2f}")
+                print(f"Total Annual Cost: ${total_annual_cost:,.2f}")
+                
         elif choice == "3":
             print("Maintenance tracker is coming soon!")
         elif choice == "4":
