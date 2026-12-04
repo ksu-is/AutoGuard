@@ -36,10 +36,9 @@ My next goal is to begin developing AutoGuard's basic Python structure and imple
 - [DONE] Develop personalized financial risk assessment
 - [DONE] Implement low, moderate, and high risk classifications
 - [DONE] Test ownership cost and financial risk calculations
-- [ ] Create project introduction PowerPoint slide
-- [ ] Upload PowerPoint to GitHub repository
-- [ ] Submit PowerPoint in D2L
-- [ ] Complete Sprint 3
+- [DONE] Create project introduction PowerPoint slide
+- [DONE] Upload PowerPoint to GitHub repository
+- [DONE] Submit PowerPoint in D2L
 
 ## Future Development
 - [ ] Implement maintenance expense tracking
