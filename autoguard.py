@@ -97,7 +97,37 @@ while True:
         elif choice == "3":
             print("Maintenance tracker is coming soon!")
         elif choice == "4":
-            print("Financial risk assessment is coming soon!")
+            print("\n--- Financial Risk Assessment ---")
+
+            try:
+                income = float(input("Monthly take-home income: $"))
+                expenses = float(input("Monthly non-vehicle expenses: $"))
+                vehicle_cost = float(input("Monthly vehicle cost: $"))
+                savings = float(input("Emergency savings: $"))
+            except ValueError:
+                print("Error: Please enter valid numbers.")
+                continue
+
+            if not all(math.isfinite(v) and v >= 0 for v in
+                       [income, expenses, vehicle_cost, savings]) or income == 0:
+                print("Error: Invalid financial information.")
+                continue
+
+            cost_percentage = (vehicle_cost / income) * 100
+            remaining_income = income - expenses - vehicle_cost
+
+            if cost_percentage >= 25 or remaining_income <= 0:
+                risk = "High"
+            elif cost_percentage >= 15 or savings < vehicle_cost * 3:
+                risk = "Moderate"
+            else:
+                risk = "Low"
+
+            print("\n--- AutoGuard Financial Risk Report ---")
+            print(f"Vehicle Cost to Income: {cost_percentage:.2f}%")
+            print(f"Remaining Monthly Income: ${remaining_income:,.2f}")
+            print(f"Emergency Savings: ${savings:,.2f}")
+            print(f"Financial Risk Level: {risk}")
         elif choice == "5":
             if not vin_history:
                  print("No vehicles in search history.")
