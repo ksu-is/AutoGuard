@@ -1,6 +1,7 @@
 import requests
 import math
 vin_history = {} 
+maintenance_history = []
 
 print("Welcome to AutoGuard!")
 print("Vehicle Intellegence and Risk Analysis System")
@@ -95,7 +96,47 @@ while True:
                 print(f"Total Annual Cost: ${total_annual_cost:,.2f}")
                 
         elif choice == "3":
-            print("Maintenance tracker is coming soon!")
+            print("\n--- Maintenance Expense Tracker ---")
+            print("1. Add Maintenance Expense")
+            print("2. View Maintenance History")
+            print("3. Return to Main Menu")
+
+            maintenance_choice = input("Select an option (1-3): ")
+
+            if maintenance_choice == "1":
+                service = input("Enter maintenance service: ").strip()
+                date = input("Enter service date (MM/DD/YYYY): ").strip()
+
+                try:
+                    cost = float(input("Enter maintenance cost: $"))
+                except ValueError:
+                    print("Error: Please enter a valid number.")
+                    continue
+
+                if not service or not date or not math.isfinite(cost) or cost < 0:
+                    print("Error: Invalid maintenance information.")
+                    continue
+
+                maintenance_history.append({
+                    "service": service,
+                    "date": date,
+                    "cost": cost
+                })
+                print("Maintenance expense saved successfully!")
+
+            elif maintenance_choice == "2":
+                if not maintenance_history:
+                    print("No maintenance expenses recorded.")
+                else:
+                    print("\n--- Maintenance History ---")
+                    for record in maintenance_history:
+                        print(f"{record['date']} - {record['service']}: ${record['cost']:,.2f}")
+                    total = sum(record["cost"] for record in maintenance_history)
+                    print(f"\nTotal Maintenance Expenses: ${total:,.2f}")
+
+            elif maintenance_choice != "3":
+                print("Invalid option.")
+
         elif choice == "4":
             print("\n--- Financial Risk Assessment ---")
 
