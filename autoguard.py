@@ -2,6 +2,7 @@ import requests
 import math
 vin_history = {} 
 maintenance_history = []
+total_monthly_cost = None
 
 print("Welcome to AutoGuard!")
 print("Vehicle Intellegence and Risk Analysis System")
@@ -143,7 +144,16 @@ while True:
             try:
                 income = float(input("Monthly take-home income: $"))
                 expenses = float(input("Monthly non-vehicle expenses: $"))
-                vehicle_cost = float(input("Monthly vehicle cost: $"))
+                if total_monthly_cost is not None:
+                    print(f"Calculated monthly vehicle cost: ${total_monthly_cost:,.2f}")
+                    use_saved = input("Use this amount? (y/n): ").strip().lower()
+
+                    if use_saved == "y":
+                        vehicle_cost = total_monthly_cost
+                    else:
+                        vehicle_cost = float(input("Monthly vehicle cost: $"))
+                else:
+                    vehicle_cost = float(input("Monthly vehicle cost: $"))
                 savings = float(input("Emergency savings: $"))
             except ValueError:
                 print("Error: Please enter valid numbers.")
@@ -171,10 +181,10 @@ while True:
             print(f"Financial Risk Level: {risk}")
         elif choice == "5":
             if not vin_history:
-                 print("No vehicles in search history.")
+                print("No vehicles in search history.")
             else:
-                 print("\n--- Vehicle Search History ---")
-                 for saved_vin, vehicle in vin_history.items():
+                print("\n--- Vehicle Search History ---")
+                for saved_vin, vehicle in vin_history.items():
                     print(saved_vin, "-", vehicle.get("ModelYear"),
                           vehicle.get("Make"), vehicle.get("Model"))
 
