@@ -48,7 +48,7 @@ def save_data():
 
 load_data()
 print("Welcome to AutoGuard!")
-print("Vehicle Intellegence and Risk Analysis System")
+print("Vehicle Intelligence and Risk Analysis System")
 
 while True: 
         print("\n--- AutoGuard Main Menu ---")
@@ -59,7 +59,7 @@ while True:
         print("5. View Vehicle Search History")
         print("6. Exit")
 
-        choice = input("Select an option (1-5): ")
+        choice = input("Select an option (1-6): ") 
         
         if choice == "1":
             vin = input("Enter your 17-character VIN: ").strip().upper()
