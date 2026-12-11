@@ -1,9 +1,52 @@
 import requests
 import math
+import json
+import os
+
+DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "autoguard_data.json")
+
 vin_history = {} 
 maintenance_history = []
 total_monthly_cost = None
 
+import requests
+import math
+import json
+import os
+
+DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "autoguard_data.json")
+
+vin_history = {}
+maintenance_history = []
+total_monthly_cost = None
+
+def load_data():
+    global vin_history, maintenance_history
+
+    if os.path.exists(DATA_FILE):
+        try:
+            with open(DATA_FILE, "r") as file:
+                data = json.load(file)
+                vin_history = data.get("vin_history", {})
+                maintenance_history = data.get("maintenance_history", [])
+        except (OSError, ValueError) as e:
+            print("Error loading data:", e)
+
+
+def save_data():
+    data = {
+        "vin_history": vin_history,
+        "maintenance_history": maintenance_history
+    }
+
+    try:
+        with open(DATA_FILE, "w") as file:
+            json.dump(data, file, indent=4)
+        print("Data saved to:", DATA_FILE)
+    except OSError as e:
+        print("Error saving data:", e)
+
+load_data()
 print("Welcome to AutoGuard!")
 print("Vehicle Intellegence and Risk Analysis System")
 
@@ -50,6 +93,7 @@ while True:
                  print("Fuel Type:", result.get("FuelTypePrimary") or "Unknown")
                  print("Transmission:", result.get("TransmissionStyle") or "Unknown")
                  vin_history[vin] = result
+                 save_data()
                  print("Vehicle saved to search history!")       
         elif choice == "2":
                 print("\n--- Ownership Cost Calculator ---")
@@ -123,6 +167,7 @@ while True:
                     "date": date,
                     "cost": cost
                 })
+                save_data()
                 print("Maintenance expense saved successfully!")
 
             elif maintenance_choice == "2":

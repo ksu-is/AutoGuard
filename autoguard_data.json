@@ -1,0 +1,10 @@
+{
+    "vin_history": {},
+    "maintenance_history": [
+        {
+            "service": "Oil Change",
+            "date": "12/11/26",
+            "cost": 80.0
+        }
+    ]
+}
