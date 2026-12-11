@@ -5,17 +5,6 @@ import os
 
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "autoguard_data.json")
 
-vin_history = {} 
-maintenance_history = []
-total_monthly_cost = None
-
-import requests
-import math
-import json
-import os
-
-DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "autoguard_data.json")
-
 vin_history = {}
 maintenance_history = []
 total_monthly_cost = None
